@@ -7,18 +7,21 @@ Vóór dat je kan beginnen, moeten de volgende stappen uitgevoerd worden
 ## API voorbereiden (eenmalig)
 
 1: Als je die nog niet heb, github account aanmaken
+
 2: geef je github account naam door aan Leander Molegraaf, Jesse Labruyere, Mark Dingemanse, Jesse Splunder of Thomas van der Wege zodat je toegevoegd kan worden aan de github groep.
+
 3: Terwijl je op het bovenstaande wacht kan je alvast verder gaan. Uitchecken kan ook zonder lid te zijn van de github groep. Check de volgende repositories uit naar een aparte folder:
-      - 	Delta_LoRaWAN (de API)
-Delta_Secure
-Delta_verification
-Conduit-C-Server & Conduit-NodeJS-Server (alleen als je aan de LoRaWAN gateway gaat werken)
-Delta_Client
+
+* Delta_LoRaWAN (de API)
+* Delta_Secure
+* Delta_verification
+* Conduit-C-Server & Conduit-NodeJS-Server (alleen als je aan de LoRaWAN gateway gaat werken)
+* Delta_Client
 
 4: Installeer Homestead. https://laravel.com/docs/5.3/homestead
+
 5: Configureer homestead zodat er 1 entry is voor elk project waar je mee gaat werken. Hier is een voorbeeld homestead.YAML
-
-
+```
 ---
 ip: "192.168.10.10"
 memory: 1024
@@ -55,10 +58,11 @@ sites:
 databases:
     - homestead
 ---
+```
 6: pas je hosts file aan zodat de .dev urls (delta.dev, deltaclient.dev, etc) verwijzen naar het ip adres dat je bovenaan gekozen heb (in mijn voorbeeld dus 192.168.10.10). http://www.howtogeek.com/howto/27350/beginner-geek-how-to-edit-your-hosts-file/
 
 Voorbeeld hosts file (van een linux machine, is praktisch hetzelfde in windows):
-
+```
 #
 # /etc/hosts: static lookup table for host names
 #
@@ -72,7 +76,7 @@ Voorbeeld hosts file (van een linux machine, is praktisch hetzelfde in windows):
 192.168.10.10   deltasecure.dev
 
 # End of file
-
+```
 7: start de homestead machine op (“homestead up” in de terminal). Als die klaar is, browse naar delta.dev of delta.dev:8000 in je browser. Als je een laravel pagina krijgt (waarschijnlijk een error) is alles goed, als je een 404 krijgt moet je wellicht je computer opnieuw opstarten.
 
 8: SSH in de virtuele machine van homestead (“homestead ssh”) en cd naar de directory van de main API (in dit voorbeeld “Delta”). Kopieer de file .env.example naar .env in dezelfde directory (“cp .env.example .env”)
