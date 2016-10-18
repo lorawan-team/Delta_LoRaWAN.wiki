@@ -36,9 +36,9 @@ keys:
             - ~/.ssh/id_rsa
 
 folders:
-    - map: /data/Projects/Delta_LoRaWAN <Zet dit naar de directory waar je de repos uitgecheckt hebt
+    - map: /data/Projects/Delta_LoRaWAN **<Zet dit naar de directory waar je de repos uitgecheckt hebt**
       to: /home/vagrant/Delta
-- map: /data/Projects/phpMyAdmin <optioneel, moet je wel zelf installeren
+- map: /data/Projects/phpMyAdmin **<optioneel, moet je wel zelf installeren**
       to: /home/vagrant/phpMyAdmin
     - map: /data/Projects/Delta_Client
       to: /home/vagrant/DeltaClient
@@ -90,17 +90,19 @@ Voorbeeld hosts file (van een linux machine, is praktisch hetzelfde in windows):
 12: (optioneel) als je testdata wilt hebben, voer dan de seeds uit (‘php artisan db:seed’)
 
 Note: Delta_service is een aparte repository waar de database models en repositories staan. Deze wordt als dependency gedownload. Het is handiger om direct in de dependency map te werken dan een aparte repository, omdat je de wijzigingen dan kan testen zonder elke keer te moeten committen, pushen en pullen. De dependency staat in vendor/lorawan-team/. Wijzigingen in deze map worden niet meegenomen als je de api zelf commit: daarvoor moet je naar de eerder genoemde directory browsen in een terminal, en de volgende commands uitvoeren:
-git add . 
-git commit -m “Je commit bericht”
-git push
 
+* git add . 
+* git commit -m “Je commit bericht”
+* git push
 
 ## Registreren, token aanvragen en requests maken (moet zo nu en dan herhaald worden)
 
-
 1: browse naar deltaClient.dev en registreer jezelf.
+
 2: creëer een nieuwe OAuth client. Callback url is “http://deltaclient.dev/callback”. Naam mag je zelf kiezen
+
 3: open het delta_client project en open routes/web.php. Er staan 2 verwijzingen naar client_id en 1 naar client_secret. Vul die allebei met de informatie die nu in je browser staat.
+
 4: vraag nu een token aan.
 
 Voor het testen van deze API hebben wij gebruik gemaakt van  Postman voor chrome. Maar je kan in feite elke API client gebruiken die je wilt, zolang je de volgende headers mee kan sturen:
@@ -108,14 +110,22 @@ Voor het testen van deze API hebben wij gebruik gemaakt van  Postman voor chrome
 ‘Content-Type’ : ‘application/x-www-form-urlencoded’
 
 5: Om een overzicht te krijgen van alle beschikbare routes, voer “php artisan api:routes” uit. Maar in het kort:
+
 Er zijn 5 tabellen (users, role, device, sensor, measurement)
+
 Er is voor elke tabel een index command (GET, http://delta.dev/tabelnaam)
+
 Er is voor elke tabel de mogelijkheid om informatie over 1 specifieke entry te krijgen (GET, http://delta.dev/tabelnaam/id)
+
 Opslaan kan dmv POST
+
 Updaten kan dmv een PUT request, gevolgd door de id van de entry die je wilt updaten, met uitzondering van measurements, die worden nooit geupdate.
+
 Verwijderen met een DELETE command
+
 Alle commands voor measurement beginnen met de UUID van de device waar ze bij horen. Dit is NIET hetzelfde als de id, maar een identifier van de mpoints zelf. (bijvoorbeeld http://delta.dev/00:00:1B:AC/measurement/ )
 
-Let op: wat niet te vinden is in het overzicht van artisan, is dat alle URLS gevolgd worden door “?account_id=XXX”. XX is een id van een user die je in de database kan vinden. Als je de seeds eerder gedraaid hebt dan bestaan nummer 1 tot 10 al. De uitzondering hierop is de POST call voor measurements: Die zal zodanig veel uitgevoerd worden dat authenticatie hierop lichter is.
+
+**Let op:** wat niet te vinden is in het overzicht van artisan, is dat alle URLS gevolgd worden door “?account_id=XXX”. XX is een id van een user die je in de database kan vinden. Als je de seeds eerder gedraaid hebt dan bestaan nummer 1 tot 10 al. De uitzondering hierop is de POST call voor measurements: Die zal zodanig veel uitgevoerd worden dat authenticatie hierop lichter is.
 
 
