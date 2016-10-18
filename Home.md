@@ -6,11 +6,11 @@ Vóór dat je kan beginnen, moeten de volgende stappen uitgevoerd worden
 
 ## API voorbereiden (eenmalig)
 
-1: Als je die nog niet heb, github account aanmaken
+**1:** Als je die nog niet heb, github account aanmaken
 
-2: geef je github account naam door aan Leander Molegraaf, Jesse Labruyere, Mark Dingemanse, Jesse Splunder of Thomas van der Wege zodat je toegevoegd kan worden aan de github groep.
+**2:** geef je github account naam door aan Leander Molegraaf, Jesse Labruyere, Mark Dingemanse, Jesse Splunder of Thomas van der Wege zodat je toegevoegd kan worden aan de github groep.
 
-3: Terwijl je op het bovenstaande wacht kan je alvast verder gaan. Uitchecken kan ook zonder lid te zijn van de github groep. Check de volgende repositories uit naar een aparte folder:
+**3:** Terwijl je op het bovenstaande wacht kan je alvast verder gaan. Uitchecken kan ook zonder lid te zijn van de github groep. Check de volgende repositories uit naar een aparte folder:
 
 * Delta_LoRaWAN (de API)
 * Delta_Secure
@@ -18,9 +18,9 @@ Vóór dat je kan beginnen, moeten de volgende stappen uitgevoerd worden
 * Conduit-C-Server & Conduit-NodeJS-Server (alleen als je aan de LoRaWAN gateway gaat werken)
 * Delta_Client
 
-4: Installeer Homestead. https://laravel.com/docs/5.3/homestead
+**4:** Installeer Homestead. https://laravel.com/docs/5.3/homestead
 
-5: Configureer homestead zodat er 1 entry is voor elk project waar je mee gaat werken. Hier is een voorbeeld homestead.YAML
+**5:** Configureer homestead zodat er 1 entry is voor elk project waar je mee gaat werken. Hier is een voorbeeld homestead.YAML
 ```
 ---
 ip: "192.168.10.10"
@@ -59,7 +59,7 @@ databases:
     - homestead
 ---
 ```
-6: pas je hosts file aan zodat de .dev urls (delta.dev, deltaclient.dev, etc) verwijzen naar het ip adres dat je bovenaan gekozen heb (in mijn voorbeeld dus 192.168.10.10). http://www.howtogeek.com/howto/27350/beginner-geek-how-to-edit-your-hosts-file/
+**6:** pas je hosts file aan zodat de .dev urls (delta.dev, deltaclient.dev, etc) verwijzen naar het ip adres dat je bovenaan gekozen heb (in mijn voorbeeld dus 192.168.10.10). http://www.howtogeek.com/howto/27350/beginner-geek-how-to-edit-your-hosts-file/
 
 Voorbeeld hosts file (van een linux machine, is praktisch hetzelfde in windows):
 ```
@@ -77,17 +77,17 @@ Voorbeeld hosts file (van een linux machine, is praktisch hetzelfde in windows):
 
 # End of file
 ```
-7: start de homestead machine op (“homestead up” in de terminal). Als die klaar is, browse naar delta.dev of delta.dev:8000 in je browser. Als je een laravel pagina krijgt (waarschijnlijk een error) is alles goed, als je een 404 krijgt moet je wellicht je computer opnieuw opstarten.
+**7:** start de homestead machine op (“homestead up” in de terminal). Als die klaar is, browse naar delta.dev of delta.dev:8000 in je browser. Als je een laravel pagina krijgt (waarschijnlijk een error) is alles goed, als je een 404 krijgt moet je wellicht je computer opnieuw opstarten.
 
-8: SSH in de virtuele machine van homestead (“homestead ssh”) en cd naar de directory van de main API (in dit voorbeeld “Delta”). Kopieer de file .env.example naar .env in dezelfde directory (“cp .env.example .env”)
+**8:** SSH in de virtuele machine van homestead (“homestead ssh”) en cd naar de directory van de main API (in dit voorbeeld “Delta”). Kopieer de file .env.example naar .env in dezelfde directory (“cp .env.example .env”)
 
-9: Pas je .env file aan door middel van vim (“vim .env”): APP_ENV moet verwijzen naar je eerder ingestelde URL voor de API zelf, met http:// ervoor. Typen van text kan door eerst op a te drukken, en stopt wanneer je op esc drukt. Type :wq in om op te slaan en vim af te sluiten.
+**9:** Pas je .env file aan door middel van vim (“vim .env”): APP_ENV moet verwijzen naar je eerder ingestelde URL voor de API zelf, met http:// ervoor. Typen van text kan door eerst op a te drukken, en stopt wanneer je op esc drukt. Type :wq in om op te slaan en vim af te sluiten.
 
-10: genereer een API key voor laravel (“php artisan key:generate”)
+**10:** genereer een API key voor laravel (“php artisan key:generate”)
 
-11: voer de meegeleverde refresh.sh uit met als command API (“./refresh.sh API”). Dit voert composer update uit (dependency management, dit duurt ff), voert laravel’s optimizer uit, en creëert databases voor je op basis van de migrations in Delta_Service (een dependency)
+**11:** voer de meegeleverde refresh.sh uit met als command API (“./refresh.sh API”). Dit voert composer update uit (dependency management, dit duurt ff), voert laravel’s optimizer uit, en creëert databases voor je op basis van de migrations in Delta_Service (een dependency)
 
-12: (optioneel) als je testdata wilt hebben, voer dan de seeds uit (‘php artisan db:seed’)
+**12:** (optioneel) als je testdata wilt hebben, voer dan de seeds uit (‘php artisan db:seed’)
 
 **Note:** Delta_service is een aparte repository waar de database models en repositories staan. Deze wordt als dependency gedownload. Het is handiger om direct in de dependency map te werken dan een aparte repository, omdat je de wijzigingen dan kan testen zonder elke keer te moeten committen, pushen en pullen. De dependency staat in **vendor/lorawan-team/**. Wijzigingen in deze map worden niet meegenomen als je de api zelf commit: daarvoor moet je naar de eerder genoemde directory browsen in een terminal, en de volgende commands uitvoeren:
 
@@ -97,19 +97,19 @@ Voorbeeld hosts file (van een linux machine, is praktisch hetzelfde in windows):
 
 ## Registreren, token aanvragen en requests maken (moet zo nu en dan herhaald worden)
 
-1: browse naar deltaClient.dev en registreer jezelf.
+**1:** browse naar deltaClient.dev en registreer jezelf.
 
-2: creëer een nieuwe OAuth client. Callback url is “http://deltaclient.dev/callback”. Naam mag je zelf kiezen
+**2:** creëer een nieuwe OAuth client. Callback url is “http://deltaclient.dev/callback”. Naam mag je zelf kiezen
 
-3: open het delta_client project en open routes/web.php. Er staan 2 verwijzingen naar client_id en 1 naar client_secret. Vul die allebei met de informatie die nu in je browser staat.
+**3:** open het delta_client project en open routes/web.php. Er staan 2 verwijzingen naar client_id en 1 naar client_secret. Vul die allebei met de informatie die nu in je browser staat.
 
-4: vraag nu een token aan.
+**4:** vraag nu een token aan.
 
 Voor het testen van deze API hebben wij gebruik gemaakt van  Postman voor chrome. Maar je kan in feite elke API client gebruiken die je wilt, zolang je de volgende headers mee kan sturen:
 ‘Authorization’ : ‘Bearer ’ (gevolgd door je token. Spatie niet vergeten!)
 ‘Content-Type’ : ‘application/x-www-form-urlencoded’
 
-5: Om een overzicht te krijgen van alle beschikbare routes, voer “php artisan api:routes” uit. Maar in het kort:
+**5:** Om een overzicht te krijgen van alle beschikbare routes, voer “php artisan api:routes” uit. Maar in het kort:
 
 Er zijn 5 tabellen (users, role, device, sensor, measurement)
 
