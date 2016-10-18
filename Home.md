@@ -36,9 +36,9 @@ keys:
             - ~/.ssh/id_rsa
 
 folders:
-    - map: /data/Projects/Delta_LoRaWAN **<Zet dit naar de directory waar je de repos uitgecheckt hebt**
+    - map: /data/Projects/Delta_LoRaWAN #<Zet dit naar de directory waar je de repos uitgecheckt hebt
       to: /home/vagrant/Delta
-- map: /data/Projects/phpMyAdmin **<optioneel, moet je wel zelf installeren**
+- map: /data/Projects/phpMyAdmin #<optioneel, moet je wel zelf installeren
       to: /home/vagrant/phpMyAdmin
     - map: /data/Projects/Delta_Client
       to: /home/vagrant/DeltaClient
@@ -89,7 +89,7 @@ Voorbeeld hosts file (van een linux machine, is praktisch hetzelfde in windows):
 
 12: (optioneel) als je testdata wilt hebben, voer dan de seeds uit (‘php artisan db:seed’)
 
-Note: Delta_service is een aparte repository waar de database models en repositories staan. Deze wordt als dependency gedownload. Het is handiger om direct in de dependency map te werken dan een aparte repository, omdat je de wijzigingen dan kan testen zonder elke keer te moeten committen, pushen en pullen. De dependency staat in vendor/lorawan-team/. Wijzigingen in deze map worden niet meegenomen als je de api zelf commit: daarvoor moet je naar de eerder genoemde directory browsen in een terminal, en de volgende commands uitvoeren:
+**Note:** Delta_service is een aparte repository waar de database models en repositories staan. Deze wordt als dependency gedownload. Het is handiger om direct in de dependency map te werken dan een aparte repository, omdat je de wijzigingen dan kan testen zonder elke keer te moeten committen, pushen en pullen. De dependency staat in **vendor/lorawan-team/**. Wijzigingen in deze map worden niet meegenomen als je de api zelf commit: daarvoor moet je naar de eerder genoemde directory browsen in een terminal, en de volgende commands uitvoeren:
 
 * git add . 
 * git commit -m “Je commit bericht”
