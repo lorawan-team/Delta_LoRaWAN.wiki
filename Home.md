@@ -1,4 +1,3 @@
-# Delta LoRaWAN
 
 Welkom bij het Delta LoRaWAN project!
 
