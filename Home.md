@@ -100,7 +100,8 @@ Voorbeeld hosts file (van een linux machine, is praktisch hetzelfde in windows):
 
 **2:** creëer een nieuwe OAuth client. Callback url is “http://deltaclient.dev/callback”. Naam mag je zelf kiezen
 
-**3:** open het delta_client project en open routes/web.php. Er staan 2 verwijzingen naar client_id en 1 naar client_secret. Vul die allebei met de informatie die nu in je browser staat.
+**3:** open het delta_client project en open routes/web.php. Er staan 2 verwijzingen naar client_id en 1 naar client_secret. Vul die allebei met de informatie die nu in je browser staat. 
+**sommige mensen krijgen hier een fout bij, de oorzaak zijn we ivm tijd helaas nog niet achter gekomen. **. Live werkt wel
 
 **4:** vraag nu een token aan.
 
@@ -127,4 +128,8 @@ Alle commands voor measurement beginnen met de UUID van de device waar ze bij ho
 
 **Let op:** wat niet te vinden is in het overzicht van artisan, is dat alle URLS gevolgd worden door “?account_id=XXX”. XX is een id van een user die je in de database kan vinden. Als je de seeds eerder gedraaid hebt dan bestaan nummer 1 tot 10 al. De uitzondering hierop is de POST call voor measurements: Die zal zodanig veel uitgevoerd worden dat authenticatie hierop lichter is.
 
+
+## URLS
+Live servers: https://delta-api.fourfusion.nl/  https://delta-secure.fourfusion.nl/  https://delta-client.fourfusion.nl/
+Live DB: https://tools.fourfusion.nl/pma/ (username en wachtwoord staan in slack; anders Jesse Splunder ff mailen)
 
