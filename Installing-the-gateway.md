@@ -1,6 +1,6 @@
 ##Place the gateway##
 
-Place the gateway:
+Place the gateway.
 ![](https://drive.google.com/uc?id=0B5wm_ZtwOnd6Y3BHeXgyZERReG8)
 
 Make sure the UTP cable is connected.
