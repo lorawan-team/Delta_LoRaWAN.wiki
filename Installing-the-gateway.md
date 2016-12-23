@@ -1,6 +1,6 @@
 ##Connect the gateway##
 
-![test](https://drive.google.com/open?id=14rNvl4kEQB3XOh7vv9-a7ygaBngeIiyUtQ)
+![](https://drive.google.com/open?id=0B5wm_ZtwOnd6ejcxMnlSOHlvX0U)
 
 ##Connect using ssh##
 Command:
