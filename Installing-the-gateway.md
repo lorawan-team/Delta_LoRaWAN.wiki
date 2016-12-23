@@ -1,3 +1,7 @@
+##Connect the gateway##
+
+![](https://drive.google.com/open?id=14rNvl4kEQB3XOh7vv9-a7ygaBngeIiyUtQ)
+
 ##Connect using ssh##
 Command:
 ```ssh root@82.176.177.68 -p 522```
