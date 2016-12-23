@@ -6,6 +6,7 @@ Password:
 ```Welkom123```
 
 ##Browse to the right folder##
+
 ```cd Conduit-NodeJS-Server```
 
 ##Start the gateway process##
