@@ -1,6 +1,7 @@
 ##Connect the gateway##
 
-![](https://drive.google.com/drive/folders/0B5wm_ZtwOnd6MzJqSExaYWhGYzg/IMG_20161223_120100.jpg)
+![](https://drive.google.com/uc?id=0B5wm_ZtwOnd6Y3BHeXgyZERReG8?ddrp=1#)
+
 ##Connect using ssh##
 Command:
 ```ssh root@82.176.177.68 -p 522```
