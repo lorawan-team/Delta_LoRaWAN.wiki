@@ -9,3 +9,6 @@ Browse to the right folder:
 
 Start the gateway process:
 ```node index.js```
+
+
+More info here: https://github.com/lorawan-team/Conduit-NodeJS-Server
