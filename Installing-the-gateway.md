@@ -5,9 +5,8 @@ Command:
 Password:
 ```Welkom123```
 
-##Browse to the right folder##
-
+Browse to the right folder
 ```cd Conduit-NodeJS-Server```
 
-##Start the gateway process##
+Start the gateway process
 ```node index.js```
