@@ -1,18 +1,16 @@
 ##Place the gateway##
 
+Place the gateway:
 ![](https://drive.google.com/uc?id=0B5wm_ZtwOnd6Y3BHeXgyZERReG8)
 
-
+Make sure the UTP cable is connected.
 ![](https://drive.google.com/uc?id=0B5wm_ZtwOnd6U1NBeUZmQUdJd3M)
 
+The gateway needs Power Over Ethernet connect it to the POE port in the POE adapter as shown below.
 ![](https://drive.google.com/uc?id=0B5wm_ZtwOnd6ek5hZGRMUTRSSU0)
 
+Make sure the modem is connected via UTP cable to the LAN port of the POE adapter.
 ![](https://drive.google.com/uc?id=0B5wm_ZtwOnd6ejcxMnlSOHlvX0U)
-
-
-
-
-
 
 ##Connect using ssh##
 Command:
