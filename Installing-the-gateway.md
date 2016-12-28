@@ -9,7 +9,7 @@ Make sure the UTP cable is connected.
 The gateway needs Power Over Ethernet connect it to the POE port in the POE adapter as shown below.
 ![](https://drive.google.com/uc?id=0B5wm_ZtwOnd6ek5hZGRMUTRSSU0)
 
-Make sure the modem is connected via UTP cable to the LAN port of the POE adapter. Make sure the POE adapter is connected to the power net.
+Make sure the router is connected via UTP cable to the LAN port of the POE adapter. Make sure the POE adapter is connected to the power net.
 ![](https://drive.google.com/uc?id=0B5wm_ZtwOnd6ejcxMnlSOHlvX0U)
 
 ##Connect using ssh##
