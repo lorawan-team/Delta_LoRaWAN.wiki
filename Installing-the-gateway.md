@@ -6,7 +6,7 @@ Place the gateway.
 Make sure the UTP cable is connected.
 ![](https://drive.google.com/uc?id=0B5wm_ZtwOnd6U1NBeUZmQUdJd3M)
 
-The gateway needs Power Over Ethernet connect it to the POE port in the POE adapter as shown below.
+The gateway needs Power Over Ethernet. Connect the UTP cable of the gateway to the POE port in the POE adapter as shown below.
 ![](https://drive.google.com/uc?id=0B5wm_ZtwOnd6ek5hZGRMUTRSSU0)
 
 Make sure the router is connected via UTP cable to the LAN port of the POE adapter. Make sure the POE adapter is connected to the power net.
